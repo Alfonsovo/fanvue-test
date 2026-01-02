@@ -242,31 +242,5 @@ router.post('/:id/reject', (req: Request, res: Response) => {
   }
 });
 
-// ============================================
-// GET /api/payouts/:id/decisions
-// Get decision history for a payout (audit log)
-// ============================================
-router.get('/:id/decisions', (req: Request, res: Response) => {
-  const { id } = req.params;
-  
-  console.log('[API] GET /api/payouts/:id/decisions', { id });
-
-  try {
-    const payout = db.getPayoutById(id);
-    
-    if (!payout) {
-      res.status(404).json(errorResponse('NOT_FOUND', `Payout ${id} not found`));
-      return;
-    }
-
-    const decisions = db.getDecisionsByPayout(id);
-    
-    res.json({ data: decisions });
-  } catch (error) {
-    console.error('[API] Error fetching decisions:', error);
-    res.status(500).json(errorResponse('INTERNAL_ERROR', 'Failed to fetch payout decisions'));
-  }
-});
-
 export default router;
 
